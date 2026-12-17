@@ -6,7 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q Shisui.zip
-      - run: '[ -f shisui.ppn ] && cp shisui.ppn Shisui/app/src/main/assets/ || echo "no ppn yet"'
+      - run: |
+          wget -q https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+          unzip -q vosk-model-small-en-us-0.15.zip
+          mkdir -p Shisui/app/src/main/assets
+          mv vosk-model-small-en-us-0.15 Shisui/app/src/main/assets/model
+          uuidgen > Shisui/app/src/main/assets/model/uuid
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v3
